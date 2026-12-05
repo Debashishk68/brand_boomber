@@ -86,7 +86,7 @@ export default function Header() {
           />
 
           <span>
-            Brand
+            Brand{" "}
             <span style={{ color: "var(--brand)" }}>
               Boomer
             </span>

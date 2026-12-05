@@ -3,7 +3,7 @@ import type { Metadata } from "next";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: "BrandBoomer Talent",
+  title: "Brand Boomer",
   description:
     "Discover exceptional professionals and collaborate with ambitious businesses.",
     icons: {

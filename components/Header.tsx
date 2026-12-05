@@ -10,7 +10,7 @@ export default function Header() {
 
   const links = [
     ["Home", "#top"],
-    ["Explore Talent", "#talent"],
+    // ["Explore Talent", "#talent"],
     ["Find Projects", "#work"],
     ["Categories", "#categories"],
     ["How It Works", "#how"],

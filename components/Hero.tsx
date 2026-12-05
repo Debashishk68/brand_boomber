@@ -15,16 +15,17 @@ export default function Hero() {
     <div className="w hero">
       <div>
         <span className="eyebrow">
-          Freelance marketplace · Preview
+          Built Beyond Limits.
         </span>
 
         <h1>
-          Great work happens when <em>great talent</em> connects.
+
+          Your idea. <em>My code.</em> Our creation.
         </h1>
 
         <p className="lead">
-          Discover exceptional professionals, collaborate with ambitious
-          businesses, and turn extraordinary ideas into reality.
+          I build modern websites and powerful web applications.
+          Turning your ideas into seamless digital experiences.
         </p>
 
         <form
@@ -35,7 +36,7 @@ export default function Hero() {
           <input
             type="search"
             name="search"
-            placeholder="Search by skill, service, project or freelancer"
+            placeholder="What can we build for you?"
             aria-label="Search"
           />
 
@@ -52,34 +53,40 @@ export default function Hero() {
         </div>
 
         <div className="cta-row">
-          <a className="btn p" href="#talent">
-            Find Talent →
+          <a className="btn p" href="#services">
+            Explore Services →
           </a>
 
           <a className="btn" href="#cta">
-            Start Freelancing
+            Let's Work Together
           </a>
         </div>
       </div>
 
-      <aside className="panel" aria-label="Sample matches">
+      <aside className="panel" aria-label="What we build">
         <span className="demo">
-          Sample matches · demo data
+          What We Do · Our Expertise
         </span>
 
         <img src="/logo.png" alt="BrandBoomer logo" />
 
         <div style={{ display: "grid", gap: 10 }}>
           <div className="live">
-            <i>₹2,400/hr</i>
-            <b>Brand identity sprint</b>
-            <span>Open brief · 3 sample proposals</span>
+            <i>01</i>
+            <b>Web Development</b>
+            <span>Modern websites & web applications</span>
           </div>
 
           <div className="live">
-            <i>₹3,100/hr</i>
-            <b>Next.js storefront build</b>
-            <span>Open brief · 5 sample proposals</span>
+            <i>02</i>
+            <b>AI & Automation</b>
+            <span>Smart solutions for growing businesses</span>
+          </div>
+
+          <div className="live">
+            <i>03</i>
+            <b>Branding & Design</b>
+            <span>Creative identities that stand out</span>
           </div>
         </div>
       </aside>

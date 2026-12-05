@@ -7,7 +7,7 @@ export const metadata: Metadata = {
   description:
     "Discover exceptional professionals and collaborate with ambitious businesses.",
     icons: {
-    icon: "/favicon.ico",
+    icon: "/logo.png",
   },
   applicationName: "BrandBoomer",
 

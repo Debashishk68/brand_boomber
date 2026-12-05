@@ -116,13 +116,13 @@ export default function Header() {
 
         {/* Right Side Buttons */}
         <div className="right">
-          <a className="btn login" href="#cta">
+          {/* <a className="btn login" href="#cta">
             Login
-          </a>
+          </a> */}
 
-          <a className="btn p" href="#cta">
+          {/* <a className="btn p" href="#cta">
             Join Platform
-          </a>
+          </a> */}
 
           <button
             className="btn tt"

@@ -9,6 +9,8 @@ export const metadata: Metadata = {
     icons: {
     icon: "/favicon.ico",
   },
+  applicationName: "BrandBoomer",
+
 };
 
 export default function RootLayout({

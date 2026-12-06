@@ -10,6 +10,22 @@ export const metadata: Metadata = {
     icon: "/logo.png",
   },
   applicationName: "BrandBoomer",
+  openGraph: {
+    title: "Brand Boomer",
+    description:
+      "Discover exceptional professionals and collaborate with ambitious businesses.",
+    url: "https://brandboomer.com",
+    siteName: "Brand Boomer",
+    images: [
+      {
+        url: "/logo.png",
+        width: 800,
+        height: 600,
+      },
+    ],
+    locale: "en-US",
+    type: "website",
+  }
 
 };
 

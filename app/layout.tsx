@@ -1,37 +1,52 @@
 import type { Metadata } from "next";
 import "./globals.css";
-
+import QueryProvider from "@/providers/QueryProvider";
+import { Toaster } from "@/components/ui/sonner";
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://www.brandboomer.in"),
 
-  title: "BrandBoomer | Digital Solutions Agency",
+  title: {
+    default: "BrandBoomer | Web Development & Digital Solutions",
+    template: "%s | BrandBoomer",
+  },
 
   description:
-    "We design, develop, and deliver modern websites, web applications, AI solutions, and creative digital experiences.",
+    "BrandBoomer helps businesses grow through professional website development, custom web applications, UI/UX design, AI automation, and creative digital solutions.",
+
+  applicationName: "BrandBoomer",
+
+  keywords: [
+    "BrandBoomer",
+    "web development company",
+    "website development",
+    "custom web applications",
+    "Next.js development",
+    "UI UX design",
+    "AI automation",
+    "digital solutions",
+  ],
 
   icons: {
     icon: "/logo.png",
   },
 
-  applicationName: "BrandBoomer",
-
   alternates: {
-    canonical: "https://www.brandboomer.in",
+    canonical: "https://www.brandboomer.in/",
   },
 
   openGraph: {
-    title: "BrandBoomer | Digital Solutions Agency",
+    title: "BrandBoomer | Web Development & Digital Solutions",
     description:
-      "Turning ideas into reality through design, development, and innovative technology.",
-    url: "https://www.brandboomer.in",
+      "We design and develop modern websites, custom web applications, and AI-powered digital experiences for growing businesses.",
+    url: "https://www.brandboomer.in/",
     siteName: "BrandBoomer",
     images: [
       {
-        url: "/logo.png",
-        width: 800,
-        height: 600,
-        alt: "BrandBoomer Logo",
+        url: "/og-image.png",
+        width: 1200,
+        height: 630,
+        alt: "BrandBoomer - Web Development and Digital Solutions",
       },
     ],
     locale: "en_IN",
@@ -40,10 +55,19 @@ export const metadata: Metadata = {
 
   twitter: {
     card: "summary_large_image",
-    title: "BrandBoomer | Digital Solutions Agency",
+    title: "BrandBoomer | Web Development & Digital Solutions",
     description:
-      "We build modern digital experiences for ambitious businesses.",
-    images: ["/logo.png"],
+      "Professional website development, UI/UX design, and AI-powered digital solutions.",
+    images: ["/og-image.png"],
+  },
+
+  robots: {
+    index: true,
+    follow: true,
+    googleBot: {
+      index: true,
+      follow: true,
+    },
   },
 };
 
@@ -68,7 +92,12 @@ export default function RootLayout({
         />
       </head>
 
-      <body>{children}</body>
+      <body>
+        <QueryProvider>
+          {children}
+          <Toaster />
+        </QueryProvider>
+      </body>
     </html>
   );
 }

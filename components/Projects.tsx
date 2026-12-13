@@ -1,27 +1,55 @@
 
 const projects = [
   {
-    category: "Web Development",
-    name: "BrandBoomer — Digital Agency",
+    category: "E-Commerce & Digital Platforms",
+    name: "Digital Experiences",
     description:
-      "A modern digital presence with a clean interface, engaging interactions, and responsive design.",
-    tags: ["Next.js", "React", "Tailwind CSS"],
+      "Modern digital platforms built to improve online shopping, content discovery, and customer experiences.",
+    tags: ["Web Development", "E-Commerce", "Responsive UI"],
+    links: [
+      { name: "OnlineEverything", url: "https://onlineverything.in" },
+      { name: "Newz", url: "https://newz.net.au" },
+    ],
     style: "c1",
   },
   {
-    category: "E-Commerce",
-    name: "Modern Commerce",
+    category: "Business & Automation",
+    name: "Business Solutions",
     description:
-      "A seamless online shopping experience designed to turn visitors into customers.",
-    tags: ["Next.js", "Node.js", "PostgreSQL"],
+      "Professional business websites and digital solutions designed to strengthen brand presence and streamline operations.",
+    tags: ["Business Websites", "Automation", "Branding"],
+    links: [
+      {
+        name: "Northwest Automation",
+        url: "https://asplsoftware.com/northwest_automation",
+      },
+      {
+        name: "The Brand Project",
+        url: "https://thebrandproject.com.au",
+      },
+      {
+        name: "Car-Bon",
+        url: "https://car-bon.com.au",
+      },
+    ],
     style: "c2",
   },
   {
-    category: "AI & SaaS",
-    name: "Intelligent Workspace",
+    category: "Hospitality & Accommodation",
+    name: "Hospitality Websites",
     description:
-      "An AI-powered platform designed to automate workflows, simplify tasks, and improve productivity.",
-    tags: ["Python", "FastAPI", "AI Integration"],
+      "Engaging hospitality and accommodation websites that showcase properties, improve visibility, and make it easier for guests to connect.",
+    tags: ["Web Design", "Hospitality", "SEO"],
+    links: [
+      {
+        name: "Ganesha Sadan Srisailam",
+        url: "https://ganeshasadansrisalam.com/",
+      },
+      {
+        name: "Panchjanyam Rest House",
+        url: "https://panchjanyamresthouseguruvayur.com/",
+      },
+    ],
     style: "c3 wide",
   },
 ];
@@ -39,16 +67,15 @@ export default function Projects() {
           </div>
 
           <p>
-            A showcase of digital experiences, creative solutions,
-            and technology built to make an impact.
+            A selection of digital experiences, business
+            solutions, and websites created to make an impact.
           </p>
         </div>
 
         <div className="pr">
-          {projects.map((project, index) => (
-            <a
+          {projects.map((project) => (
+            <div
               className={`pc ${project.style} rv`}
-              href="#cta"
               key={project.name}
             >
               <span className="demo">{project.category}</span>
@@ -63,10 +90,22 @@ export default function Projects() {
                 ))}
               </div>
 
-              <span className="demo">
-                Explore Project ↗
-              </span>
-            </a>
+              <div className="project-links">
+                {project.links.map((link) => (
+                  <a
+                    key={link.name}
+                    href={link.url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="project-link"
+                    aria-label={`Visit ${link.name} website`}
+                  >
+                    <span>{link.name}</span>
+                    <span className="project-arrow">↗</span>
+                  </a>
+                ))}
+              </div>
+            </div>
           ))}
         </div>
       </div>

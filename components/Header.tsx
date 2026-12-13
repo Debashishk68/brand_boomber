@@ -1,146 +1,149 @@
-
 "use client";
 
 import { useEffect, useState } from "react";
 
+const LINKS = [
+  ["Services", "#categories"],
+  ["Clients", "#work"],
+  ["Why Choose Us", "#why"],
+  ["Contact", "#contact"],
+] as const;
+
+// wa.me expects digits only: no "+", spaces or dashes
+const WHATSAPP_URL = `https://wa.me/916205937163?text=${encodeURIComponent(
+  "Hi! I'm looking to grow my business and would like to explore how Brand Boomer can help."
+)}`;
+
 export default function Header() {
   const [theme, setTheme] = useState<"light" | "dark">("light");
   const [menuOpen, setMenuOpen] = useState(false);
-  const [activeLink, setActiveLink] = useState("#top");
+  const [active, setActive] = useState("");
+  const [scrolled, setScrolled] = useState(false);
 
-  const links = [
-    ["Home", "#top"],
-    // ["Explore Talent", "#talent"],
-    ["Find Projects", "#work"],
-    ["Categories", "#categories"],
-    ["How It Works", "#how"],
-    ["About Us", "#why"],
-    ["Contact", "#contact"],
-  ];
-
-  // Theme initialization
   useEffect(() => {
-    const saved = localStorage.getItem("theme");
-
+    let saved: string | null = null;
+    try {
+      saved = localStorage.getItem("theme");
+    } catch {}
     const initial =
       saved === "light" || saved === "dark"
         ? saved
         : window.matchMedia("(prefers-color-scheme: dark)").matches
-        ? "dark"
-        : "light";
-
+          ? "dark"
+          : "light";
     document.documentElement.setAttribute("data-theme", initial);
     setTheme(initial);
   }, []);
 
-  // Update active navigation when URL hash changes
+  // Header shadow + highlight the section currently on screen
   useEffect(() => {
-    const updateActiveLink = () => {
-      const hash = window.location.hash || "#top";
-
-      if (links.some(([, href]) => href === hash)) {
-        setActiveLink(hash);
+    const onScroll = () => {
+      setScrolled(window.scrollY > 8);
+      let current = "";
+      let best = -Infinity;
+      for (const [, href] of LINKS) {
+        const top = document.querySelector(href)?.getBoundingClientRect().top;
+        if (top !== undefined && top <= 120 && top > best) {
+          best = top;
+          current = href;
+        }
       }
+      setActive(current);
     };
-
-    updateActiveLink();
-
-    window.addEventListener("hashchange", updateActiveLink);
-
-    return () => {
-      window.removeEventListener("hashchange", updateActiveLink);
-    };
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
-  // Theme toggle
+  // Close the mobile menu with Escape or when the screen gets wide
+  useEffect(() => {
+    if (!menuOpen) return;
+    const onKey = (e: KeyboardEvent) => e.key === "Escape" && setMenuOpen(false);
+    const onResize = () => window.innerWidth > 860 && setMenuOpen(false);
+    window.addEventListener("keydown", onKey);
+    window.addEventListener("resize", onResize);
+    return () => {
+      window.removeEventListener("keydown", onKey);
+      window.removeEventListener("resize", onResize);
+    };
+  }, [menuOpen]);
+
   function toggleTheme() {
     const next = theme === "dark" ? "light" : "dark";
-
     document.documentElement.setAttribute("data-theme", next);
-    localStorage.setItem("theme", next);
-
+    try {
+      localStorage.setItem("theme", next);
+    } catch {}
     setTheme(next);
   }
 
-  // Navigation click
-  function handleNavClick(href: string) {
-    setActiveLink(href);
-    setMenuOpen(false);
-  }
-
   return (
-    <header>
-      <div className="w nav">
-
-        {/* Brand Logo */}
-        <a
-          className="brand"
-          href="#top"
-          onClick={() => handleNavClick("#top")}
-        >
-          <img
-            src="/logo.png"
-            alt=""
-            width="38"
-            height="38"
-          />
-
+    <header className={`hdr ${scrolled || menuOpen ? "hdr-raised" : ""}`}>
+      <div className="hdr-bar">
+        <a className="hdr-brand" href="#top" onClick={() => setMenuOpen(false)}>
+          <img src="/logo.png" alt="" width={36} height={36} />
           <span>
-            Brand{" "}
-            <span style={{ color: "var(--brand)" }}>
-              Boomer
-            </span>
+            Brand <span className="hdr-accent">Boomer</span>
           </span>
         </a>
 
-        {/* Navigation Links */}
         <nav
-          className={`links ${menuOpen ? "open" : ""}`}
-          id="links"
+          id="main-nav"
           aria-label="Main"
+          className={`hdr-nav ${menuOpen ? "open" : ""}`}
         >
-          {links.map(([label, href]) => (
+          {LINKS.map(([label, href]) => (
             <a
               key={href}
               href={href}
-              className={activeLink === href ? "on" : ""}
-              aria-current={
-                activeLink === href ? "location" : undefined
-              }
-              onClick={() => handleNavClick(href)}
+              className="hdr-link"
+              aria-current={active === href ? "location" : undefined}
+              onClick={() => setMenuOpen(false)}
             >
               {label}
             </a>
           ))}
+          <a
+            className="hdr-cta"
+            href={WHATSAPP_URL}
+            target="_blank"
+            rel="noopener noreferrer"
+            onClick={() => setMenuOpen(false)}
+          >
+            Chat now
+          </a>
         </nav>
 
-        {/* Right Side Buttons */}
-        <div className="right">
-          {/* <a className="btn login" href="#cta">
-            Login
-          </a> */}
-
-          {/* <a className="btn p" href="#cta">
-            Join Platform
-          </a> */}
-
+        <div className="hdr-actions">
           <button
-            className="btn tt"
-            onClick={toggleTheme}
-            aria-label="Toggle dark and light theme"
             type="button"
+            className="hdr-icon"
+            onClick={toggleTheme}
+            aria-label={`Switch to ${theme === "dark" ? "light" : "dark"} theme`}
           >
-            ◐
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              {theme === "dark" ? (
+                <>
+                  <circle cx="12" cy="12" r="4" />
+                  <path d="M12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.5 1.5M17.5 17.5 19 19M5 19l1.5-1.5M17.5 6.5 19 5" />
+                </>
+              ) : (
+                <path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5Z" />
+              )}
+            </svg>
           </button>
 
           <button
-            className="btn tt burger"
-            onClick={() => setMenuOpen((v) => !v)}
-            aria-label="Open menu"
-            aria-expanded={menuOpen}
             type="button"
+            className="hdr-icon hdr-burger"
+            onClick={() => setMenuOpen((v) => !v)}
+            aria-label={menuOpen ? "Close menu" : "Open menu"}
+            aria-expanded={menuOpen}
+            aria-controls="main-nav"
           >
-            ☰
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d={menuOpen ? "M6 6l12 12M18 6 6 18" : "M4 7h16M4 12h16M4 17h16"} />
+            </svg>
           </button>
         </div>
       </div>

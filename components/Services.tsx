@@ -1,18 +1,73 @@
+
 const services = [
- ["Web Development",128,"Fast, scalable products built with modern stacks."],
- ["Mobile App Development",74,"iOS and Android apps shipped with care."],
- ["AI & Machine Learning",51,"Models, assistants and data pipelines."],
- ["UI/UX Design",96,"Research-led interfaces and design systems."],
- ["Graphic Design",88,"Visual work that holds up in every format."],
- ["Branding",63,"Identity systems with a clear point of view."],
- ["Digital Marketing",70,"Campaigns tied to measurable growth."],
- ["Video Production",37,"Story-driven video, edited end to end."],
- ["Content Writing",82,"Clear writing for products and people."],
- ["Automation",44,"Workflows that remove repetitive work."]
+  [
+    "Web Development",
+    "Modern, responsive websites and web applications built around your business needs.",
+  ],
+  [
+    "Social Media",
+    "Build your brand presence, engage your audience, and reach more potential customers.",
+  ],
+  // [
+  //   "Reboost SEO",
+  //   "Improve your website's visibility and help more customers discover your business.",
+  // ],
+    [
+    "Performance Marketing & Paid Ads",
+    "Create targeted advertising campaigns, generate quality leads, and reach potential customers across digital platforms.",
+  ],
+  [
+    "Branding & Creative Design",
+    "Build a memorable brand identity with professional logos, creative visuals, marketing designs, and consistent brand communication.",
+  ],
+  [
+    "Automation",
+    "Automate repetitive tasks, streamline workflows, and save valuable time.",
+  ],
+  [
+    "SEO & Organic Ranking",
+    "Grow your search engine presence and attract relevant traffic without relying only on paid ads.",
+  ],
 ] as const;
+
 export default function Services() {
- return <section id="categories"><div className="w">
-  <div className="head"><div><span className="eyebrow">Services</span><h2 className="rv" style={{marginTop:14}}>Everything you need to build something great.</h2></div><p>Ten disciplines, one place. Counts below are demo placeholders until real talent joins.</p></div>
-  <div className="svc">{services.map((s,i)=><a className="rv" href="#talent" key={s[0]}><span className="n">{String(i+1).padStart(2,"0")}</span><h3>{s[0]}</h3><p>{s[2]}</p><small>{s[1]} talent (demo) →</small></a>)}</div>
- </div></section>;
+  return (
+    <section id="categories">
+      <div className="w">
+        <div className="head">
+          <div>
+            <span className="eyebrow">Our Services</span>
+            <h2 className="rv" style={{ marginTop: 14 }}>
+              What can we do for your business?
+            </h2>
+          </div>
+
+          <p>
+            From building your digital presence to growing your reach,
+            we provide solutions that help your business move forward.
+          </p>
+        </div>
+
+        <div className="svc-grid">
+          {services.map(([title, text], index) => (
+            <a
+              className="svc-card rv"
+              href="#contact"
+              key={title}
+            >
+              <span className="service-number">
+                0{index + 1}
+              </span>
+
+              <h3>{title}</h3>
+
+              <p>{text}</p>
+
+              <span>Get started →</span>
+            </a>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
 }

@@ -20,13 +20,13 @@ export default function Home() {
       <Hero />
       <Marquee />
       <Services />
-      <Talent />
+      {/* <Talent /> */}
       <Projects />
-      <HowItWorks />
+      {/* <HowItWorks /> */}
       <WhyChooseUs />
       <Testimonials />
       <FAQ />
-      <CTA />
+      {/* <CTA /> */}
       <Contact />
     </main>
     <Footer />

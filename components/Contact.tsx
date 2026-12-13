@@ -130,9 +130,9 @@ export default function Contact() {
             </li>
 
             <li>
-              <span>YouTube</span>
-              <a href="https://youtube.com/@brandboomerin" target="_blank" rel="noopener noreferrer">
-                @brandboomerin ↗
+              <span>Email</span>
+              <a href="mailto:hello@brandboomer.in">
+                hello@brandboomer.in
               </a>
             </li>
           </ul>
@@ -142,12 +142,12 @@ export default function Contact() {
           <div className="two">
             <label>
               Your name *
-              <input name="name" placeholder="John Doe" autoComplete="name" required />
+              <input name="name" placeholder="Raghav Sharma" autoComplete="name" required />
             </label>
 
             <label>
               Email address *
-              <input name="email" type="email" placeholder="john@example.com" autoComplete="email" required />
+              <input name="email" type="email" placeholder="deb@example.com" autoComplete="email" required />
             </label>
           </div>
 

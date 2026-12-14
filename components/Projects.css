@@ -1,0 +1,62 @@
+/* Colours come from the global BrandBoomer theme (light + dark) */
+#work.pj {
+  --y: var(--brand);
+  --on-accent: var(--onbrand);
+  --chip: var(--elev);
+  --line: var(--bd);
+  --text: var(--fg);
+  --muted: var(--mut);
+  background: var(--bg); color: var(--fg);
+}
+.pj *, .pj *::before { box-sizing: border-box; }
+
+.pj-head { display: grid; grid-template-columns: 1.4fr 1fr; gap: 48px; align-items: end; margin-bottom: 48px; }
+.pj-eyebrow { display: flex; align-items: center; gap: 16px; color: var(--y); font-weight: 700; text-transform: uppercase; font-size: 15px; }
+.pj-eyebrow::after { content: ""; width: 180px; height: 1px; background: var(--y); opacity: .4; }
+.pj .pj-head h2 { margin: 12px 0 0; color: var(--text); font-size: clamp(36px, 5.2vw, 68px); line-height: 1.05; }
+.pj-head h2 span { color: var(--y); }
+.pj .pj-head p { margin: 0 0 8px; border-left: 2px solid var(--y); padding-left: 28px; color: var(--muted); line-height: 1.6; }
+
+.pj-grid { display: grid; grid-template-columns: 1.15fr 1fr; gap: 30px; }
+.pj-card { position: relative; overflow: hidden; display: flex; gap: 16px; padding: 28px 32px; background: var(--card); border: 1px solid var(--line); border-radius: var(--r); }
+.pj-wide { grid-column: 1 / -1; }
+.pj-c1::after, .pj-wide::after { content: ""; position: absolute; width: 440px; aspect-ratio: 1; border-radius: 50%; right: -130px; top: -20px; background: linear-gradient(200deg, var(--y), color-mix(in srgb, var(--y) 40%, var(--bg))); }
+.pj-wide::after { background: none; border: 60px solid color-mix(in srgb, var(--y) 55%, var(--bg)); top: 50px; right: 40px; }
+
+.pj-body { position: relative; z-index: 2; flex: 1.2; display: flex; flex-direction: column; align-items: flex-start; }
+.pj-label { display: flex; align-items: center; gap: 14px; color: var(--y); font-weight: 700; font-size: 14px; text-transform: uppercase; }
+.pj-label svg { flex: none; width: 52px; height: 52px; padding: 11px; border: 1px solid color-mix(in srgb, var(--y) 40%, var(--bg)); border-radius: 10px; fill: none; stroke: var(--y); stroke-width: 1.8; stroke-linejoin: round; }
+.pj .pj-card h3 { margin: 18px 0 10px; color: var(--text); font-size: clamp(24px, 2.4vw, 34px); line-height: 1.15; }
+.pj .pj-card p { margin: 0; max-width: 46ch; color: var(--muted); line-height: 1.55; }
+.pj-tags, .pj-links { display: flex; flex-wrap: wrap; gap: 10px; padding: 0; list-style: none; }
+.pj-tags { margin: 18px 0 24px; }
+.pj-tags li { padding: 7px 14px; border-radius: 99px; background: var(--chip); font-size: 13px; }
+.pj-links { margin-top: auto; }
+.pj .pj-links a { display: inline-flex; gap: 14px; align-items: center; padding: 11px 20px; border: 1.5px solid var(--y); border-radius: 99px; color: var(--text); background: var(--card); font-weight: 600; font-size: 14px; text-decoration: none; transition: background .2s, color .2s; }
+.pj-links a span { color: var(--y); }
+.pj .pj-links a:hover { background: var(--y); color: var(--on-accent); }
+.pj-links a:hover span { color: var(--on-accent); }
+.pj-links a:focus-visible { outline: 2px solid var(--brand); outline-offset: 3px; }
+
+@media (max-width: 960px) {
+  .pj-head, .pj-grid { grid-template-columns: minmax(0, 1fr); gap: 24px; }
+  .pj-card { padding: 22px; }
+  .pj-eyebrow::after { width: 80px; }
+}
+
+/* showcase sections */
+.pj-card { flex-direction: column; align-items: flex-start; }
+.pj-feature { background: linear-gradient(115deg, var(--card) 55%, color-mix(in srgb, var(--y) 40%, var(--bg))); }
+.pj .pj-btn { margin-top: 24px; padding: 12px 22px; border: 1.5px solid var(--y); border-radius: 99px; color: var(--text); font-weight: 600; text-decoration: none; }
+.pj .pj-btn:hover { background: var(--y); color: var(--on-accent); }
+.pj-section { margin-top: 56px; scroll-margin-top: 90px; }
+.pj .pj-title { margin: 0 0 20px; color: var(--text); font-size: 30px; }
+.pj-gallery { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 280px), 1fr)); gap: 24px; }
+.pj .pj-item { display: flex; flex-direction: column; gap: 6px; margin: 0; padding: 12px 12px 16px; background: var(--card); border: 1px solid var(--line); border-radius: 14px; color: var(--text); text-decoration: none; }
+.pj .pj-item:hover, .pj .pj-item:focus-visible { border-color: var(--y); }
+.pj-item small { color: var(--muted); }
+.pj-thumb { display: grid; place-items: center; aspect-ratio: 16 / 9; overflow: hidden; margin-bottom: 6px; border-radius: 8px; background: var(--chip); color: var(--y); text-align: center; overflow-wrap: anywhere; padding: 0; }
+.pj-thumb > img, .pj-thumb > iframe, .pj-thumb > video { width: 100%; height: 100%; border: 0; object-fit: cover; }
+.pj .pj-empty { color: var(--muted); }
+.pj .pj-card, .pj .pj-item { box-shadow: var(--shadow); }
+.pj .pj-btn:hover { background: var(--brand2); border-color: var(--brand2); color: var(--onbrand); }

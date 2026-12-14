@@ -1,103 +1,94 @@
-
 "use client";
 
 import { FormEvent } from "react";
 import { toast } from "sonner";
-import { useContact } from "@/hooks/useContact";
-import { ContactInput } from "@/types/contact.types";
+
+// Country code + number, digits only (no "+" or spaces)
+const WHATSAPP_NUMBER = "916205937163";
 
 export default function Contact() {
-  const {
-    submitContact,
-    loading,
-    error:Error,
-  } = useContact();
-
-  async function submit(e: FormEvent<HTMLFormElement>) {
+  function submit(e: FormEvent<HTMLFormElement>) {
     e.preventDefault();
 
-    const form = e.currentTarget;
-    const d = new FormData(form);
+    const d = new FormData(e.currentTarget);
+    const get = (key: string) => String(d.get(key) || "").trim();
 
-    const data: ContactInput = {
-      name: String(d.get("name") || "").trim(),
-      email: String(d.get("email") || "").trim(),
-      phone: String(d.get("phone") || "").trim(),
-      topic: String(d.get("topic") || "").trim(),
-      message: String(d.get("msg") || "").trim(),
-    };
+    const name = get("name");
+    const email = get("email");
+    const phone = get("phone");
+    const topic = get("topic");
+    const message = get("msg");
 
-    const validEmail = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(data.email);
-
-    if (!data.name) {
+    if (!name) {
       toast.error("Please enter your name.");
       return;
     }
 
-    if (!validEmail) {
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
       toast.error("Please enter a valid email address.");
       return;
     }
 
-    if (!data.phone) {
-      toast.error("Please enter your phone number.");
-      return;
-    }
-
-    if (!/^\+?\d{10,15}$/.test(data.phone)) {
+    // Spaces, dashes and brackets are allowed while typing
+    if (!/^\+?\d{10,15}$/.test(phone.replace(/[\s()-]/g, ""))) {
       toast.error("Please enter a valid phone number.");
       return;
     }
 
-    if (!data.topic) {
+    if (!topic) {
       toast.error("Please select a topic.");
       return;
     }
 
-    if (data.message.length < 10) {
-      toast.error("Message must contain at least 10 characters.");
-      return;
-    }
+    // if (message.length < 10) {
+    //   toast.error("Message must contain at least 10 characters.");
+    //   return;
+    // }
 
-    const toastId = toast.loading("Sending your message...");
+    const text = [
+      "*New enquiry from the website*",
+      "",
+      `*Name:* ${name}`,
+      `*Email:* ${email}`,
+      `*Phone:* ${phone}`,
+      `*Topic:* ${topic}`,
+      "",
+      "*Project details:*",
+      message,
+    ].join("\n");
 
-    const submitted = await submitContact(data);
-   
+    const url = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(text)}`;
 
-    if (submitted && !Error) {
-      form.reset();
+    const win = window.open(url, "_blank");
 
-      toast.success("Message sent successfully! We'll contact you soon.", {
-        id: toastId,
-      });
-    } else if (Error) {
-      toast.error(Error || "Unable to send your message.", {
-        id: toastId,
-      });
+    if (win) {
+      win.opener = null;
     } else {
-      toast.error("Something went wrong. Please try again.", {
-        id: toastId,
-      });
+      // Popup blocked: open in the same tab instead
+      window.location.href = url;
     }
+
+    // The form is not reset, so nothing is lost if the visitor doesn't press send
+    toast.success("Opening WhatsApp. Press send there to deliver your message.");
   }
 
   return (
-    <section id="contact">
+    <section>
       <div className="w ct">
 
         <div>
           <span className="eyebrow">GET IN TOUCH</span>
 
           <h2 className="rv" style={{ marginTop: 14 }}>
-            Let's work
+            Let&apos;s work
             <br />
             together.
           </h2>
 
           <p className="lead">
             Have a project in mind or looking for a developer
-            to bring your ideas to life? I'd love to hear from you.
-            Let's discuss your next big idea.
+            to bring your ideas to life? I&apos;d love to hear from you.
+            Let&apos;s discuss your next big idea.
           </p>
 
           <ul className="ch">
@@ -138,7 +129,7 @@ export default function Contact() {
           </ul>
         </div>
 
-        <form className="fm rv" onSubmit={submit} noValidate>
+        <form className="fm rv" onSubmit={submit} id="contact" noValidate>
           <div className="two">
             <label>
               Your name *
@@ -174,29 +165,21 @@ export default function Contact() {
           </div>
 
           <label>
-            Tell me about your project *
+            Tell me about your project 
             <textarea
               name="msg"
               placeholder="Share your idea, project requirements, timeline or anything you'd like to discuss..."
-              required
-              minLength={10}
+              // required
+              minLength={0}
             />
           </label>
 
-          <button
-            className="btn p"
-            type="submit"
-            disabled={loading}
-            style={{
-              justifySelf: "start",
-              opacity: loading ? 0.6 : 1,
-            }}
-          >
-            {loading ? "Sending..." : "Send Message →"}
+          <button className="btn p" type="submit" style={{ justifySelf: "start" }}>
+            Send on WhatsApp →
           </button>
 
           <small>
-            Your information will only be used to respond to your enquiry.
+            Your details will open in WhatsApp and will only be used to respond to your enquiry.
           </small>
         </form>
 
